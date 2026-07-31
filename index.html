@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Học Tạo Bảng HTML - Dành cho học sinh</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f9ff;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --highlight: #fef3c7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 50%, #ecfdf5 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+      padding: 28px 20px;
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(37, 99, 235, 0.12);
+      border: 1px solid #bfdbfe;
+    }
+
+    header h1 {
+      font-size: 1.85rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    /* ===== TABS (pure CSS với radio) ===== */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      background: var(--card);
+      padding: 8px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+
+    .tabs input[type="radio"] {
+      display: none;
+    }
+
+    .tabs label {
+      flex: 1;
+      text-align: center;
+      padding: 14px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--muted);
+      transition: all 0.25s ease;
+      user-select: none;
+    }
+
+    .tabs label:hover {
+      background: #eff6ff;
+      color: var(--primary);
+    }
+
+    #tab-theory:checked ~ .tabs label[for="tab-theory"],
+    #tab-quiz:checked ~ .tabs label[for="tab-quiz"],
+    #tab-practice:checked ~ .tabs label[for="tab-practice"] {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    }
+
+    .panel {
+      display: none;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.07);
+      border: 1px solid var(--border);
+      animation: fadeIn 0.35s ease;
+    }
+
+    #tab-theory:checked ~ #panel-theory,
+    #tab-quiz:checked ~ #panel-quiz,
+    #tab-practice:checked ~ #panel-practice {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== LÝ THUYẾT ===== */
+    .section {
+      margin-bottom: 36px;
+    }
+
+    .section h2 {
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 3px solid #93c5fd;
+      display: inline-block;
+    }
+
+    .section h3 {
+      font-size: 1.15rem;
+      color: #1e40af;
+      margin: 20px 0 10px;
+    }
+
+    .section p, .section li {
+      margin-bottom: 10px;
+      color: #334155;
+    }
+
+    .section ul {
+      padding-left: 22px;
+      margin-bottom: 14px;
+    }
+
+    .code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 16px 18px;
+      border-radius: 10px;
+      font-family: 'Consolas', 'Monaco', monospace;
+      font-size: 0.92rem;
+      overflow-x: auto;
+      margin: 14px 0;
+      line-height: 1.55;
+      border-left: 5px solid #38bdf8;
+    }
+
+    .code-box .tag { color: #7dd3fc; }
+    .code-box .attr { color: #fcd34d; }
+    .code-box .val { color: #86efac; }
+
+    .demo-table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+      border-radius: 10px;
+      border: 2px solid #bfdbfe;
+    }
+
+    table.demo {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+    }
+
+    table.demo th,
+    table.demo td {
+      border: 1px solid #94a3b8;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    table.demo th {
+      background: #1e40af;
+      color: white;
+      font-weight: 600;
+    }
+
+    table.demo tr:nth-child(even) td {
+      background: #f1f5f9;
+    }
+
+    table.demo tr:hover td {
+      background: #dbeafe;
+    }
+
+    .note {
+      background: var(--highlight);
+      border-left: 5px solid #f59e0b;
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
+      margin: 16px 0;
+      font-size: 0.95rem;
+    }
+
+    .tag-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .tag-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .tag-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+      border-color: #93c5fd;
+    }
+
+    .tag-card strong {
+      color: var(--primary);
+      font-family: monospace;
+      font-size: 1.05rem;
+    }
+
+    /* ===== QUIZ ===== */
+    .quiz-intro {
+      background: #eff6ff;
+      padding: 16px 18px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      border: 1px solid #bfdbfe;
+    }
+
+    .question {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 18px 14px;
+      margin-bottom: 18px;
+      transition: border-color 0.2s;
+    }
+
+    .question:hover {
+      border-color: #93c5fd;
+    }
+
+    .question-num {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 28px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-right: 8px;
+    }
+
+    .question h4 {
+      display: inline;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .options {
+      margin-top: 12px;
+      padding-left: 8px;
+    }
+
+    .options label {
+      display: block;
+      padding: 10px 12px;
+      margin: 6px 0;
+      border-radius: 8px;
+      cursor: pointer;
+      background: white;
+      border: 1px solid #e2e8f0;
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .options label:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+
+    .options input[type="radio"] {
+      margin-right: 10px;
+      accent-color: var(--primary);
+    }
+
+    /* Hiển thị đáp án đúng bằng :checked + CSS */
+    .options input.correct:checked + span {
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .options input.correct:checked ~ .feedback-ok {
+      display: inline;
+    }
+
+    .options input:not(.correct):checked + span {
+      color: var(--danger);
+    }
+
+    .options input:not(.correct):checked ~ .feedback-wrong {
+      display: inline;
+    }
+
+    .feedback-ok,
+    .feedback-wrong {
+      display: none;
+      font-size: 0.88rem;
+      margin-left: 6px;
+      font-weight: 600;
+    }
+
+    .feedback-ok { color: var(--success); }
+    .feedback-wrong { color: var(--danger); }
+
+    .answer-key {
+      margin-top: 28px;
+      padding: 18px;
+      background: #f0fdf4;
+      border: 2px dashed #86efac;
+      border-radius: 12px;
+    }
+
+    .answer-key h3 {
+      color: var(--success);
+      margin-bottom: 10px;
+    }
+
+    .answer-key details {
+      margin-top: 8px;
+    }
+
+    .answer-key summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: #166534;
+      padding: 6px 0;
+    }
+
+    .answer-key ol {
+      margin: 10px 0 0 20px;
+      color: #334155;
+    }
+
+    .answer-key li {
+      margin-bottom: 4px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* ===== BÀI TẬP THỰC HÀNH ===== */
+    .practice-intro {
+      background: #f0fdf4;
+      padding: 16px 18px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      border: 1px solid #86efac;
+    }
+
+    .exercise {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 18px;
+      margin-bottom: 22px;
+    }
+
+    .exercise-level {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .level-easy {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .level-medium {
+      background: #fef9c3;
+      color: #854d0e;
+    }
+
+    .level-hard {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .exercise h3 {
+      font-size: 1.12rem;
+      color: #1e40af;
+      margin-bottom: 10px;
+    }
+
+    .exercise .req {
+      background: white;
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 0 8px 8px 0;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+
+    .exercise .req ul {
+      margin: 6px 0 0 18px;
+    }
+
+    .exercise .req li {
+      margin-bottom: 4px;
+    }
+
+    .preview-label {
+      font-weight: 600;
+      color: #475569;
+      margin: 14px 0 8px;
+      font-size: 0.95rem;
+    }
+
+    .solution-box {
+      margin-top: 14px;
+      border: 1px dashed #94a3b8;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .solution-box summary {
+      cursor: pointer;
+      padding: 12px 16px;
+      background: #f1f5f9;
+      font-weight: 600;
+      color: #334155;
+      list-style: none;
+      user-select: none;
+    }
+
+    .solution-box summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .solution-box summary::before {
+      content: "▶ ";
+      font-size: 0.8rem;
+      color: var(--primary);
+    }
+
+    .solution-box[open] summary::before {
+      content: "▼ ";
+    }
+
+    .solution-box .solution-content {
+      padding: 14px 16px;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: 'Consolas', 'Monaco', monospace;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      overflow-x: auto;
+    }
+
+    .solution-box .solution-content .tag { color: #7dd3fc; }
+    .solution-box .solution-content .attr { color: #fcd34d; }
+    .solution-box .solution-content .val { color: #86efac; }
+
+    .tip-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.92rem;
+      color: #1e40af;
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.45rem; }
+      .tabs label { font-size: 0.88rem; padding: 12px 6px; }
+      .panel { padding: 20px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📊 Học Tạo Bảng HTML</h1>
+      <p>Bài học trực quan dành cho học sinh – Hiểu rõ thẻ bảng chỉ trong vài phút!</p>
+    </header>
+
+    <!-- Radio điều khiển tab (đặt trước tabs để CSS sibling hoạt động) -->
+    <input type="radio" name="tab" id="tab-theory" checked>
+    <input type="radio" name="tab" id="tab-quiz">
+    <input type="radio" name="tab" id="tab-practice">
+
+    <div class="tabs">
+      <label for="tab-theory">📘 Lý thuyết</label>
+      <label for="tab-quiz">✏️ Trắc nghiệm</label>
+      <label for="tab-practice">🛠️ Thực hành</label>
+    </div>
+
+    <!-- ==================== PANEL LÝ THUYẾT ==================== -->
+    <div class="panel" id="panel-theory">
+      <div class="section">
+        <h2>1. Bảng HTML là gì?</h2>
+        <p>
+          Trong HTML, bảng (<strong>table</strong>) dùng để trình bày dữ liệu dưới dạng hàng và cột.
+          Giống như bảng điểm, thời khóa biểu hay danh sách học sinh vậy.
+        </p>
+        <div class="note">
+          💡 <strong>Lưu ý:</strong> Ngày nay bảng chủ yếu dùng để hiển thị dữ liệu (data), không dùng để bố cục trang web nữa.
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>2. Các thẻ quan trọng của bảng</h2>
+        <div class="tag-list">
+          <div class="tag-card">
+            <strong>&lt;table&gt;</strong>
+            <p>Bao bọc toàn bộ bảng</p>
+          </div>
+          <div class="tag-card">
+            <strong>&lt;tr&gt;</strong>
+            <p>Tạo một hàng (table row)</p>
+          </div>
+          <div class="tag-card">
+            <strong>&lt;th&gt;</strong>
+            <p>Ô tiêu đề (table header) – chữ đậm, căn giữa</p>
+          </div>
+          <div class="tag-card">
+            <strong>&lt;td&gt;</strong>
+            <p>Ô dữ liệu (table data)</p>
+          </div>
+          <div class="tag-card">
+            <strong>&lt;thead&gt;</strong>
+            <p>Nhóm các hàng tiêu đề</p>
+          </div>
+          <div class="tag-card">
+            <strong>&lt;tbody&gt;</strong>
+            <p>Nhóm các hàng nội dung</p>
+          </div>
+          <div class="tag-card">
+            <strong>&lt;caption&gt;</strong>
+            <p>Tiêu đề mô tả bảng</p>
+          </div>
+          <div class="tag-card">
+            <strong>colspan / rowspan</strong>
+            <p>Gộp cột / gộp hàng</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>3. Cấu trúc cơ bản của bảng</h2>
+        <p>Mỗi bảng được xây dựng theo thứ tự:</p>
+        <ul>
+          <li><code>&lt;table&gt;</code> → mở bảng</li>
+          <li><code>&lt;tr&gt;</code> → tạo hàng</li>
+          <li>Trong mỗi hàng có <code>&lt;th&gt;</code> (tiêu đề) hoặc <code>&lt;td&gt;</code> (dữ liệu)</li>
+          <li>Đóng thẻ theo thứ tự ngược lại</li>
+        </ul>
+
+        <h3>Ví dụ mã nguồn:</h3>
+        <div class="code-box">
+&lt;<span class="tag">table</span> <span class="attr">border</span>=<span class="val">"1"</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">th</span>&gt;Họ tên&lt;/<span class="tag">th</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">th</span>&gt;Điểm&lt;/<span class="tag">th</span>&gt;<br>
+&nbsp;&nbsp;&lt;/<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">td</span>&gt;An&lt;/<span class="tag">td</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">td</span>&gt;9&lt;/<span class="tag">td</span>&gt;<br>
+&nbsp;&nbsp;&lt;/<span class="tag">tr</span>&gt;<br>
+&lt;/<span class="tag">table</span>&gt;
+        </div>
+
+        <h3>Kết quả hiển thị:</h3>
+        <div class="demo-table-wrap">
+          <table class="demo">
+            <tr>
+              <th>Họ tên</th>
+              <th>Điểm</th>
+            </tr>
+            <tr>
+              <td>An</td>
+              <td>9</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>4. Ví dụ bảng đầy đủ hơn</h2>
+        <p>Bảng điểm học sinh với 3 cột:</p>
+        <div class="demo-table-wrap">
+          <table class="demo">
+            <caption style="caption-side: top; padding: 8px; font-weight: 600; color: #1e40af;">
+              Bảng điểm môn Tin học
+            </caption>
+            <thead>
+              <tr>
+                <th>STT</th>
+                <th>Họ và tên</th>
+                <th>Điểm</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>Nguyễn Văn A</td>
+                <td>8.5</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Trần Thị B</td>
+                <td>9.0</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>Lê Văn C</td>
+                <td>7.5</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Mã nguồn tương ứng:</h3>
+        <div class="code-box">
+&lt;<span class="tag">table</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="tag">caption</span>&gt;Bảng điểm môn Tin học&lt;/<span class="tag">caption</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="tag">thead</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">th</span>&gt;STT&lt;/<span class="tag">th</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">th</span>&gt;Họ và tên&lt;/<span class="tag">th</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">th</span>&gt;Điểm&lt;/<span class="tag">th</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&lt;/<span class="tag">thead</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="tag">tbody</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">tr</span>&gt;...&lt;/<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&lt;/<span class="tag">tbody</span>&gt;<br>
+&lt;/<span class="tag">table</span>&gt;
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>5. Gộp ô với colspan & rowspan</h2>
+        <p>
+          <strong>colspan</strong> = gộp nhiều cột thành một ô.<br>
+          <strong>rowspan</strong> = gộp nhiều hàng thành một ô.
+        </p>
+
+        <h3>Ví dụ colspan:</h3>
+        <div class="demo-table-wrap">
+          <table class="demo">
+            <tr>
+              <th colspan="2">Thông tin học sinh</th>
+            </tr>
+            <tr>
+              <td>Họ tên</td>
+              <td>Lớp</td>
+            </tr>
+            <tr>
+              <td>Minh</td>
+              <td>10A1</td>
+            </tr>
+          </table>
+        </div>
+
+        <h3>Ví dụ rowspan:</h3>
+        <div class="demo-table-wrap">
+          <table class="demo">
+            <tr>
+              <th rowspan="2">Môn học</th>
+              <th>Điểm giữa kỳ</th>
+              <th>Điểm cuối kỳ</th>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>9</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="note">
+          ⚠️ Khi dùng rowspan/colspan, số ô trong hàng phải khớp với cấu trúc tổng thể của bảng.
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>6. Thuộc tính thường dùng</h2>
+        <ul>
+          <li><code>border</code> – độ dày đường viền (thường dùng CSS thay thế)</li>
+          <li><code>cellpadding</code> – khoảng cách bên trong ô</li>
+          <li><code>cellspacing</code> – khoảng cách giữa các ô</li>
+          <li><code>width</code> / <code>height</code> – kích thước bảng hoặc ô</li>
+          <li><code>align</code> – căn lề (left, center, right) – hiện nay dùng CSS</li>
+        </ul>
+        <p>Khuyến khích dùng <strong>CSS</strong> để trang trí bảng thay vì thuộc tính cũ.</p>
+      </div>
+
+      <div class="section">
+        <h2>7. Tóm tắt nhanh</h2>
+        <ul>
+          <li><code>&lt;table&gt;</code> → khung bảng</li>
+          <li><code>&lt;tr&gt;</code> → hàng</li>
+          <li><code>&lt;th&gt;</code> → ô tiêu đề</li>
+          <li><code>&lt;td&gt;</code> → ô dữ liệu</li>
+          <li><code>colspan</code> / <code>rowspan</code> → gộp ô</li>
+          <li><code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;caption&gt;</code> → cấu trúc rõ ràng hơn</li>
+        </ul>
+        <div class="note">
+          ✅ Hãy chuyển sang tab <strong>Trắc nghiệm</strong> để kiểm tra kiến thức nhé!
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PANEL TRẮC NGHIỆM ==================== -->
+    <div class="panel" id="panel-quiz">
+      <div class="quiz-intro">
+        <strong>📝 Hướng dẫn:</strong> Chọn đáp án đúng cho mỗi câu. Khi chọn đúng sẽ hiện ✅, chọn sai sẽ hiện ❌.
+        Sau khi làm xong có thể xem đáp án ở cuối trang.
+      </div>
+
+      <!-- Câu 1 -->
+      <div class="question">
+        <span class="question-num">1</span>
+        <h4>Thẻ nào dùng để tạo toàn bộ bảng trong HTML?</h4>
+        <div class="options">
+          <label>
+            <input type="radio" name="q1" class="correct">
+            <span>A. &lt;table&gt;</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q1">
+            <span>B. &lt;tr&gt;</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q1">
+            <span>C. &lt;td&gt;</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q1">
+            <span>D. &lt;th&gt;</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Câu 2 -->
+      <div class="question">
+        <span class="question-num">2</span>
+        <h4>Thẻ &lt;tr&gt; dùng để làm gì?</h4>
+        <div class="options">
+          <label>
+            <input type="radio" name="q2">
+            <span>A. Tạo ô dữ liệu</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q2" class="correct">
+            <span>B. Tạo một hàng trong bảng</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q2">
+            <span>C. Tạo tiêu đề bảng</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q2">
+            <span>D. Gộp nhiều cột</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Câu 3 -->
+      <div class="question">
+        <span class="question-num">3</span>
+        <h4>Thẻ nào dùng để tạo ô tiêu đề (header cell)?</h4>
+        <div class="options">
+          <label>
+            <input type="radio" name="q3">
+            <span>A. &lt;td&gt;</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q3" class="correct">
+            <span>B. &lt;th&gt;</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q3">
+            <span>C. &lt;tr&gt;</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q3">
+            <span>D. &lt;caption&gt;</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Câu 4 -->
+      <div class="question">
+        <span class="question-num">4</span>
+        <h4>Thẻ &lt;td&gt; viết tắt của từ nào?</h4>
+        <div class="options">
+          <label>
+            <input type="radio" name="q4">
+            <span>A. Table Design</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q4" class="correct">
+            <span>B. Table Data</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q4">
+            <span>C. Table Division</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q4">
+            <span>D. Text Data</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Câu 5 -->
+      <div class="question">
+        <span class="question-num">5</span>
+        <h4>Thuộc tính nào dùng để gộp nhiều cột thành một ô?</h4>
+        <div class="options">
+          <label>
+            <input type="radio" name="q5" class="correct">
+            <span>A. colspan</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q5">
+            <span>B. rowspan</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q5">
+            <span>C. cellspan</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q5">
+            <span>D. merge</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Câu 6 -->
+      <div class="question">
+        <span class="question-num">6</span>
+        <h4>Thuộc tính rowspan dùng để làm gì?</h4>
+        <div class="options">
+          <label>
+            <input type="radio" name="q6">
+            <span>A. Gộp nhiều cột</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q6" class="correct">
+            <span>B. Gộp nhiều hàng</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q6">
+            <span>C. Thay đổi màu nền</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q6">
+            <span>D. Căn giữa nội dung</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Câu 7 -->
+      <div class="question">
+        <span class="question-num">7</span>
+        <h4>Thẻ nào dùng để thêm tiêu đề mô tả cho bảng?</h4>
+        <div class="options">
+          <label>
+            <input type="radio" name="q7">
+            <span>A. &lt;title&gt;</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q7">
+            <span>B. &lt;header&gt;</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q7" class="correct">
+            <span>C. &lt;caption&gt;</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q7">
+            <span>D. &lt;thead&gt;</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Câu 8 -->
+      <div class="question">
+        <span class="question-num">8</span>
+        <h4>Thẻ &lt;thead&gt; dùng để nhóm phần nào của bảng?</h4>
+        <div class="options">
+          <label>
+            <input type="radio" name="q8" class="correct">
+            <span>A. Các hàng tiêu đề</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q8">
+            <span>B. Các hàng dữ liệu</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q8">
+            <span>C. Chú thích bảng</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q8">
+            <span>D. Chân bảng</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Câu 9 -->
+      <div class="question">
+        <span class="question-num">9</span>
+        <h4>Trong cấu trúc bảng chuẩn, thẻ nào nên đặt ngay sau &lt;table&gt; nếu muốn có tiêu đề?</h4>
+        <div class="options">
+          <label>
+            <input type="radio" name="q9" class="correct">
+            <span>A. &lt;caption&gt;</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q9">
+            <span>B. &lt;tr&gt;</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q9">
+            <span>C. &lt;td&gt;</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q9">
+            <span>D. &lt;body&gt;</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Câu 10 -->
+      <div class="question">
+        <span class="question-num">10</span>
+        <h4>Thẻ &lt;th&gt; mặc định thường có kiểu chữ như thế nào?</h4>
+        <div class="options">
+          <label>
+            <input type="radio" name="q10">
+            <span>A. Chữ nghiêng</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q10" class="correct">
+            <span>B. Chữ đậm và căn giữa</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q10">
+            <span>C. Chữ gạch chân</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q10">
+            <span>D. Chữ nhỏ hơn bình thường</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Câu 11 -->
+      <div class="question">
+        <span class="question-num">11</span>
+        <h4>Muốn tạo bảng có 3 hàng và 2 cột, cần bao nhiêu thẻ &lt;tr&gt;?</h4>
+        <div class="options">
+          <label>
+            <input type="radio" name="q11">
+            <span>A. 2</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q11" class="correct">
+            <span>B. 3</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q11">
+            <span>C. 6</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q11">
+            <span>D. 1</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Câu 12 -->
+      <div class="question">
+        <span class="question-num">12</span>
+        <h4>Thẻ &lt;tbody&gt; dùng để nhóm phần nào?</h4>
+        <div class="options">
+          <label>
+            <input type="radio" name="q12">
+            <span>A. Phần tiêu đề</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q12" class="correct">
+            <span>B. Phần nội dung chính (dữ liệu)</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q12">
+            <span>C. Phần chú thích</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q12">
+            <span>D. Phần chân trang</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Câu 13 -->
+      <div class="question">
+        <span class="question-num">13</span>
+        <h4>Khi viết &lt;td colspan="2"&gt;, ô đó sẽ chiếm bao nhiêu cột?</h4>
+        <div class="options">
+          <label>
+            <input type="radio" name="q13">
+            <span>A. 1 cột</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q13" class="correct">
+            <span>B. 2 cột</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q13">
+            <span>C. 3 cột</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q13">
+            <span>D. Không xác định</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Câu 14 -->
+      <div class="question">
+        <span class="question-num">14</span>
+        <h4>Thứ tự đúng của các thẻ lồng nhau trong bảng là?</h4>
+        <div class="options">
+          <label>
+            <input type="radio" name="q14" class="correct">
+            <span>A. table → tr → td/th</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q14">
+            <span>B. tr → table → td</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q14">
+            <span>C. td → tr → table</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q14">
+            <span>D. th → table → tr</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Câu 15 -->
+      <div class="question">
+        <span class="question-num">15</span>
+        <h4>Ngày nay, cách tốt nhất để trang trí bảng (màu sắc, viền...) là dùng gì?</h4>
+        <div class="options">
+          <label>
+            <input type="radio" name="q15">
+            <span>A. Thuộc tính border, bgcolor của HTML</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q15" class="correct">
+            <span>B. CSS (Cascading Style Sheets)</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q15">
+            <span>C. JavaScript</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+          <label>
+            <input type="radio" name="q15">
+            <span>D. Không cần trang trí</span>
+            <span class="feedback-ok"> ✅ Đúng</span>
+            <span class="feedback-wrong"> ❌ Sai</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Đáp án -->
+      <div class="answer-key">
+        <h3>🔑 Đáp án đúng</h3>
+        <details>
+          <summary>Nhấn để xem đáp án (sau khi làm bài)</summary>
+          <ol>
+            <li>A. &lt;table&gt;</li>
+            <li>B. Tạo một hàng trong bảng</li>
+            <li>B. &lt;th&gt;</li>
+            <li>B. Table Data</li>
+            <li>A. colspan</li>
+            <li>B. Gộp nhiều hàng</li>
+            <li>C. &lt;caption&gt;</li>
+            <li>A. Các hàng tiêu đề</li>
+            <li>A. &lt;caption&gt;</li>
+            <li>B. Chữ đậm và căn giữa</li>
+            <li>B. 3</li>
+            <li>B. Phần nội dung chính (dữ liệu)</li>
+            <li>B. 2 cột</li>
+            <li>A. table → tr → td/th</li>
+            <li>B. CSS (Cascading Style Sheets)</li>
+          </ol>
+        </details>
+      </div>
+    </div>
+
+    <!-- ==================== PANEL THỰC HÀNH ==================== -->
+    <div class="panel" id="panel-practice">
+      <div class="practice-intro">
+        <strong>🛠️ Hướng dẫn thực hành:</strong> Đọc yêu cầu → viết mã HTML trên giấy hoặc trình soạn thảo → so sánh với kết quả mẫu. Sau đó mở phần “Xem gợi ý mã nguồn” để kiểm tra.
+      </div>
+
+      <!-- Bài 1 - Dễ -->
+      <div class="exercise">
+        <span class="exercise-level level-easy">Dễ</span>
+        <h3>Bài 1: Bảng điểm đơn giản</h3>
+        <div class="req">
+          <strong>Yêu cầu:</strong>
+          <ul>
+            <li>Tạo bảng có <strong>2 cột</strong>: Họ tên | Điểm</li>
+            <li>Hàng tiêu đề dùng thẻ <code>&lt;th&gt;</code></li>
+            <li>Có <strong>3 học sinh</strong> (dùng <code>&lt;td&gt;</code>)</li>
+            <li>Thêm thuộc tính <code>border="1"</code> cho bảng</li>
+          </ul>
+        </div>
+        <p class="preview-label">📌 Kết quả mong muốn:</p>
+        <div class="demo-table-wrap">
+          <table class="demo">
+            <tr>
+              <th>Họ tên</th>
+              <th>Điểm</th>
+            </tr>
+            <tr>
+              <td>An</td>
+              <td>8</td>
+            </tr>
+            <tr>
+              <td>Bình</td>
+              <td>9</td>
+            </tr>
+            <tr>
+              <td>Chi</td>
+              <td>7</td>
+            </tr>
+          </table>
+        </div>
+        <details class="solution-box">
+          <summary>Xem gợi ý mã nguồn</summary>
+          <div class="solution-content">
+&lt;<span class="tag">table</span> <span class="attr">border</span>=<span class="val">"1"</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">th</span>&gt;Họ tên&lt;/<span class="tag">th</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">th</span>&gt;Điểm&lt;/<span class="tag">th</span>&gt;<br>
+&nbsp;&nbsp;&lt;/<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">td</span>&gt;An&lt;/<span class="tag">td</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">td</span>&gt;8&lt;/<span class="tag">td</span>&gt;<br>
+&nbsp;&nbsp;&lt;/<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">td</span>&gt;Bình&lt;/<span class="tag">td</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">td</span>&gt;9&lt;/<span class="tag">td</span>&gt;<br>
+&nbsp;&nbsp;&lt;/<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">td</span>&gt;Chi&lt;/<span class="tag">td</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">td</span>&gt;7&lt;/<span class="tag">td</span>&gt;<br>
+&nbsp;&nbsp;&lt;/<span class="tag">tr</span>&gt;<br>
+&lt;/<span class="tag">table</span>&gt;
+          </div>
+        </details>
+      </div>
+
+      <!-- Bài 2 - Dễ -->
+      <div class="exercise">
+        <span class="exercise-level level-easy">Dễ</span>
+        <h3>Bài 2: Thời khóa biểu 1 buổi</h3>
+        <div class="req">
+          <strong>Yêu cầu:</strong>
+          <ul>
+            <li>Bảng 2 cột: Tiết | Môn học</li>
+            <li>4 hàng dữ liệu (Tiết 1 → Tiết 4)</li>
+            <li>Dùng <code>&lt;th&gt;</code> cho hàng tiêu đề</li>
+          </ul>
+        </div>
+        <p class="preview-label">📌 Kết quả mong muốn:</p>
+        <div class="demo-table-wrap">
+          <table class="demo">
+            <tr>
+              <th>Tiết</th>
+              <th>Môn học</th>
+            </tr>
+            <tr>
+              <td>1</td>
+              <td>Toán</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Văn</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Anh</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Tin học</td>
+            </tr>
+          </table>
+        </div>
+        <details class="solution-box">
+          <summary>Xem gợi ý mã nguồn</summary>
+          <div class="solution-content">
+&lt;<span class="tag">table</span> <span class="attr">border</span>=<span class="val">"1"</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">th</span>&gt;Tiết&lt;/<span class="tag">th</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">th</span>&gt;Môn học&lt;/<span class="tag">th</span>&gt;<br>
+&nbsp;&nbsp;&lt;/<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="tag">tr</span>&gt;&lt;<span class="tag">td</span>&gt;1&lt;/<span class="tag">td</span>&gt;&lt;<span class="tag">td</span>&gt;Toán&lt;/<span class="tag">td</span>&gt;&lt;/<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="tag">tr</span>&gt;&lt;<span class="tag">td</span>&gt;2&lt;/<span class="tag">td</span>&gt;&lt;<span class="tag">td</span>&gt;Văn&lt;/<span class="tag">td</span>&gt;&lt;/<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="tag">tr</span>&gt;&lt;<span class="tag">td</span>&gt;3&lt;/<span class="tag">td</span>&gt;&lt;<span class="tag">td</span>&gt;Anh&lt;/<span class="tag">td</span>&gt;&lt;/<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="tag">tr</span>&gt;&lt;<span class="tag">td</span>&gt;4&lt;/<span class="tag">td</span>&gt;&lt;<span class="tag">td</span>&gt;Tin học&lt;/<span class="tag">td</span>&gt;&lt;/<span class="tag">tr</span>&gt;<br>
+&lt;/<span class="tag">table</span>&gt;
+          </div>
+        </details>
+      </div>
+
+      <!-- Bài 3 - Trung bình -->
+      <div class="exercise">
+        <span class="exercise-level level-medium">Trung bình</span>
+        <h3>Bài 3: Bảng điểm có caption + thead + tbody</h3>
+        <div class="req">
+          <strong>Yêu cầu:</strong>
+          <ul>
+            <li>Có <code>&lt;caption&gt;</code>: “Bảng điểm lớp 10A1”</li>
+            <li>Dùng <code>&lt;thead&gt;</code> cho hàng tiêu đề (STT | Họ tên | Điểm)</li>
+            <li>Dùng <code>&lt;tbody&gt;</code> cho 3 hàng dữ liệu</li>
+            <li>Có ít nhất 3 cột</li>
+          </ul>
+        </div>
+        <p class="preview-label">📌 Kết quả mong muốn:</p>
+        <div class="demo-table-wrap">
+          <table class="demo">
+            <caption style="caption-side:top;padding:8px;font-weight:600;color:#1e40af;">Bảng điểm lớp 10A1</caption>
+            <thead>
+              <tr>
+                <th>STT</th>
+                <th>Họ tên</th>
+                <th>Điểm</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>Nguyễn Văn A</td>
+                <td>8.5</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Trần Thị B</td>
+                <td>9.0</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>Lê Văn C</td>
+                <td>7.5</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="solution-box">
+          <summary>Xem gợi ý mã nguồn</summary>
+          <div class="solution-content">
+&lt;<span class="tag">table</span> <span class="attr">border</span>=<span class="val">"1"</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="tag">caption</span>&gt;Bảng điểm lớp 10A1&lt;/<span class="tag">caption</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="tag">thead</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">th</span>&gt;STT&lt;/<span class="tag">th</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">th</span>&gt;Họ tên&lt;/<span class="tag">th</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">th</span>&gt;Điểm&lt;/<span class="tag">th</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&lt;/<span class="tag">thead</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="tag">tbody</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">td</span>&gt;1&lt;/<span class="tag">td</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">td</span>&gt;Nguyễn Văn A&lt;/<span class="tag">td</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">td</span>&gt;8.5&lt;/<span class="tag">td</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;!-- thêm các hàng còn lại tương tự --&gt;<br>
+&nbsp;&nbsp;&lt;/<span class="tag">tbody</span>&gt;<br>
+&lt;/<span class="tag">table</span>&gt;
+          </div>
+        </details>
+        <div class="tip-box">💡 Mẹo: <code>&lt;caption&gt;</code> nên đặt ngay sau thẻ mở <code>&lt;table&gt;</code>.</div>
+      </div>
+
+      <!-- Bài 4 - Trung bình -->
+      <div class="exercise">
+        <span class="exercise-level level-medium">Trung bình</span>
+        <h3>Bài 4: Bảng sản phẩm (4 cột)</h3>
+        <div class="req">
+          <strong>Yêu cầu:</strong>
+          <ul>
+            <li>4 cột: Mã SP | Tên sản phẩm | Giá | Số lượng</li>
+            <li>3 hàng dữ liệu sản phẩm bất kỳ</li>
+            <li>Dùng <code>&lt;th&gt;</code> cho tiêu đề</li>
+          </ul>
+        </div>
+        <p class="preview-label">📌 Kết quả mong muốn (ví dụ):</p>
+        <div class="demo-table-wrap">
+          <table class="demo">
+            <tr>
+              <th>Mã SP</th>
+              <th>Tên sản phẩm</th>
+              <th>Giá</th>
+              <th>Số lượng</th>
+            </tr>
+            <tr>
+              <td>SP01</td>
+              <td>Bút bi</td>
+              <td>5.000đ</td>
+              <td>100</td>
+            </tr>
+            <tr>
+              <td>SP02</td>
+              <td>Vở 96 trang</td>
+              <td>12.000đ</td>
+              <td>50</td>
+            </tr>
+            <tr>
+              <td>SP03</td>
+              <td>Thước kẻ</td>
+              <td>8.000đ</td>
+              <td>30</td>
+            </tr>
+          </table>
+        </div>
+        <details class="solution-box">
+          <summary>Xem gợi ý mã nguồn</summary>
+          <div class="solution-content">
+&lt;<span class="tag">table</span> <span class="attr">border</span>=<span class="val">"1"</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">th</span>&gt;Mã SP&lt;/<span class="tag">th</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">th</span>&gt;Tên sản phẩm&lt;/<span class="tag">th</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">th</span>&gt;Giá&lt;/<span class="tag">th</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">th</span>&gt;Số lượng&lt;/<span class="tag">th</span>&gt;<br>
+&nbsp;&nbsp;&lt;/<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">td</span>&gt;SP01&lt;/<span class="tag">td</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">td</span>&gt;Bút bi&lt;/<span class="tag">td</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">td</span>&gt;5.000đ&lt;/<span class="tag">td</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">td</span>&gt;100&lt;/<span class="tag">td</span>&gt;<br>
+&nbsp;&nbsp;&lt;/<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&lt;!-- thêm 2 hàng còn lại --&gt;<br>
+&lt;/<span class="tag">table</span>&gt;
+          </div>
+        </details>
+      </div>
+
+      <!-- Bài 5 - Khó -->
+      <div class="exercise">
+        <span class="exercise-level level-hard">Khó</span>
+        <h3>Bài 5: Dùng colspan (gộp cột)</h3>
+        <div class="req">
+          <strong>Yêu cầu:</strong>
+          <ul>
+            <li>Hàng đầu: 1 ô tiêu đề gộp <strong>2 cột</strong> (dùng <code>colspan="2"</code>) với nội dung “Thông tin học sinh”</li>
+            <li>Hàng 2: 2 ô tiêu đề con – Họ tên | Lớp</li>
+            <li>Hàng 3: dữ liệu 1 học sinh</li>
+          </ul>
+        </div>
+        <p class="preview-label">📌 Kết quả mong muốn:</p>
+        <div class="demo-table-wrap">
+          <table class="demo">
+            <tr>
+              <th colspan="2">Thông tin học sinh</th>
+            </tr>
+            <tr>
+              <th>Họ tên</th>
+              <th>Lớp</th>
+            </tr>
+            <tr>
+              <td>Minh</td>
+              <td>10A1</td>
+            </tr>
+          </table>
+        </div>
+        <details class="solution-box">
+          <summary>Xem gợi ý mã nguồn</summary>
+          <div class="solution-content">
+&lt;<span class="tag">table</span> <span class="attr">border</span>=<span class="val">"1"</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">th</span> <span class="attr">colspan</span>=<span class="val">"2"</span>&gt;Thông tin học sinh&lt;/<span class="tag">th</span>&gt;<br>
+&nbsp;&nbsp;&lt;/<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">th</span>&gt;Họ tên&lt;/<span class="tag">th</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">th</span>&gt;Lớp&lt;/<span class="tag">th</span>&gt;<br>
+&nbsp;&nbsp;&lt;/<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">td</span>&gt;Minh&lt;/<span class="tag">td</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">td</span>&gt;10A1&lt;/<span class="tag">td</span>&gt;<br>
+&nbsp;&nbsp;&lt;/<span class="tag">tr</span>&gt;<br>
+&lt;/<span class="tag">table</span>&gt;
+          </div>
+        </details>
+        <div class="tip-box">💡 Khi dùng <code>colspan="2"</code>, hàng đó chỉ cần <strong>1 ô</strong> thay vì 2 ô.</div>
+      </div>
+
+      <!-- Bài 6 - Khó -->
+      <div class="exercise">
+        <span class="exercise-level level-hard">Khó</span>
+        <h3>Bài 6: Dùng rowspan (gộp hàng)</h3>
+        <div class="req">
+          <strong>Yêu cầu:</strong>
+          <ul>
+            <li>Cột đầu tiên gộp <strong>2 hàng</strong> bằng <code>rowspan="2"</code> với nội dung “Tin học”</li>
+            <li>Cột còn lại: Điểm giữa kỳ | Điểm cuối kỳ</li>
+            <li>Hàng dữ liệu: 8 và 9</li>
+          </ul>
+        </div>
+        <p class="preview-label">📌 Kết quả mong muốn:</p>
+        <div class="demo-table-wrap">
+          <table class="demo">
+            <tr>
+              <th rowspan="2">Tin học</th>
+              <th>Điểm giữa kỳ</th>
+              <th>Điểm cuối kỳ</th>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>9</td>
+            </tr>
+          </table>
+        </div>
+        <details class="solution-box">
+          <summary>Xem gợi ý mã nguồn</summary>
+          <div class="solution-content">
+&lt;<span class="tag">table</span> <span class="attr">border</span>=<span class="val">"1"</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">th</span> <span class="attr">rowspan</span>=<span class="val">"2"</span>&gt;Tin học&lt;/<span class="tag">th</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">th</span>&gt;Điểm giữa kỳ&lt;/<span class="tag">th</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">th</span>&gt;Điểm cuối kỳ&lt;/<span class="tag">th</span>&gt;<br>
+&nbsp;&nbsp;&lt;/<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">td</span>&gt;8&lt;/<span class="tag">td</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">td</span>&gt;9&lt;/<span class="tag">td</span>&gt;<br>
+&nbsp;&nbsp;&lt;/<span class="tag">tr</span>&gt;<br>
+&lt;/<span class="tag">table</span>&gt;
+          </div>
+        </details>
+        <div class="tip-box">💡 Hàng thứ 2 <strong>không</strong> viết lại ô đã dùng rowspan.</div>
+      </div>
+
+      <!-- Bài 7 - Khó -->
+      <div class="exercise">
+        <span class="exercise-level level-hard">Khó</span>
+        <h3>Bài 7: Bảng tổng hợp (colspan)</h3>
+        <div class="req">
+          <strong>Yêu cầu:</strong>
+          <ul>
+            <li>Hàng 1: tiêu đề gộp 3 cột “Kết quả học tập học kỳ 1”</li>
+            <li>Hàng 2: 3 cột tiêu đề – Môn | Điểm GK | Điểm CK</li>
+            <li>Hàng 3–4: 2 môn học (Toán, Văn)</li>
+          </ul>
+        </div>
+        <p class="preview-label">📌 Kết quả mong muốn:</p>
+        <div class="demo-table-wrap">
+          <table class="demo">
+            <tr>
+              <th colspan="3">Kết quả học tập học kỳ 1</th>
+            </tr>
+            <tr>
+              <th>Môn</th>
+              <th>Điểm GK</th>
+              <th>Điểm CK</th>
+            </tr>
+            <tr>
+              <td>Toán</td>
+              <td>8</td>
+              <td>9</td>
+            </tr>
+            <tr>
+              <td>Văn</td>
+              <td>7</td>
+              <td>8</td>
+            </tr>
+          </table>
+        </div>
+        <details class="solution-box">
+          <summary>Xem gợi ý mã nguồn</summary>
+          <div class="solution-content">
+&lt;<span class="tag">table</span> <span class="attr">border</span>=<span class="val">"1"</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">th</span> <span class="attr">colspan</span>=<span class="val">"3"</span>&gt;Kết quả học tập học kỳ 1&lt;/<span class="tag">th</span>&gt;<br>
+&nbsp;&nbsp;&lt;/<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">th</span>&gt;Môn&lt;/<span class="tag">th</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">th</span>&gt;Điểm GK&lt;/<span class="tag">th</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">th</span>&gt;Điểm CK&lt;/<span class="tag">th</span>&gt;<br>
+&nbsp;&nbsp;&lt;/<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">td</span>&gt;Toán&lt;/<span class="tag">td</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">td</span>&gt;8&lt;/<span class="tag">td</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">td</span>&gt;9&lt;/<span class="tag">td</span>&gt;<br>
+&nbsp;&nbsp;&lt;/<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">td</span>&gt;Văn&lt;/<span class="tag">td</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">td</span>&gt;7&lt;/<span class="tag">td</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">td</span>&gt;8&lt;/<span class="tag">td</span>&gt;<br>
+&nbsp;&nbsp;&lt;/<span class="tag">tr</span>&gt;<br>
+&lt;/<span class="tag">table</span>&gt;
+          </div>
+        </details>
+      </div>
+
+      <div class="note" style="margin-top:8px;">
+        ✅ Làm lần lượt từ bài dễ → khó. Khi đã nắm vững, hãy thử tự nghĩ thêm dữ liệu và tạo bảng riêng của mình!
+      </div>
+    </div>
+
+    <footer>
+      © Webapp học bảng HTML – Dành cho học sinh | Pure HTML + CSS
+    </footer>
+  </div>
+</body>
+</html>
